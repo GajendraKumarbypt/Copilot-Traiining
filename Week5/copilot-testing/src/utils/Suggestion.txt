@@ -1,0 +1,7 @@
+Reusable Patterns:
+1. Copilot suggested handling edge cases like missing names in formatFullName.
+2. Copilot suggested using toLocaleDateString() for better internationalization in formatDate.
+
+
+Improved Architecture:
+1. Extracting logic into helpers.js ensures consistency and reduces duplication.

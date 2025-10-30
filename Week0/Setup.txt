@@ -1,0 +1,52 @@
+Step 1: Install GitHub Copilot in IDEs (VS Code/JetBrains)
+For Visual Studio Code:
+=> Open VS Code.
+=> Go to the Extensions Marketplace (Ctrl+Shift+X or Cmd+Shift+X on Mac).
+=> Search for GitHub Copilot.
+=> Click Install on the GitHub Copilot extension.
+=> Once installed, sign in to your GitHub account when prompted.
+=> Verify that GitHub Copilot is enabled by checking the status bar (bottom-right corner).
+
+
+
+Step 2: Enable GitHub Copilot Chat
+=> Ensure you have access to GitHub Copilot Chat (requires a GitHub Copilot for Business or Individual subscription).
+In VS Code:
+=> Install the GitHub Copilot Chat extension from the Extensions Marketplace.
+=> After installation, sign in to your GitHub account.
+=> Open the Copilot Chat panel from the Activity Bar (left-hand side).
+
+
+Step 3: Configure Organization-Level Policies
+To configure organization-level policies, you need to be an organization admin on GitHub.
+1. Access Organization Settings:
+=> Go to your organization on GitHub.
+=> Navigate to Settings.
+
+2. Enable GitHub Copilot for the Organization:
+=> Under Copilot, ensure that GitHub Copilot is enabled for your organization.
+
+3. Block Public Code Matches:
+=> In the Copilot Settings, enable the option to Block suggestions matching public code. This ensures that Copilot does not suggest code that matches public repositories.
+
+4. Exclude Sensitive Content:
+=> Enable the option to Exclude sensitive content. This prevents Copilot from suggesting potentially sensitive or proprietary code.
+
+5. Save Changes:
+=> Click Save to apply the policies.
+
+
+
+Step 4: Capture Baseline Developer Metrics
+To measure developer productivity and quality, you can use tools like GitHub Insights, Jira, or custom scripts. Here’s how to capture the metrics:
+1. Pull Request (PR) Cycle Time:
+=> Use GitHub Insights or a tool like LinearB to track the time from PR creation to merge.
+=> Alternatively, write a script using the GitHub API to calculate the average PR cycle time.
+Defect Rate:
+
+2. Track the number of bugs reported per sprint or release.
+=> Use issue-tracking tools like Jira, Azure DevOps, or GitHub Issues to monitor defect rates.
+
+3.Test Coverage:
+=> Use a code coverage tool like Codecov, SonarQube, or Jacoco to measure the percentage of code covered by automated tests.
+Integrate the tool into your CI/CD pipeline to generate regular reports.

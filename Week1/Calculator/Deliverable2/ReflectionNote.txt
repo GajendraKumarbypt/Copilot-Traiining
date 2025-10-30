@@ -1,0 +1,23 @@
+
+1. What Copilot Generated:
+=> Copilot suggested the structure of the HTML, including the input fields for numbers and the button elements for
+operations.
+=> Copilot generated the JavaScript functions (add, subtract, multiply, divide) and included error handling for division
+by zero in the divide function.
+=> Copilot provided the basic CSS for styling the calculator, including the layout, button styles, and input field
+styles.
+
+2. What Was Manually Written:
+=> I manually refined the CSS to improve the calculator's appearance, such as adding a shadow to the calculator
+container and adjusting the button hover effect.
+=> I added the result div to display the output dynamically and ensured the JavaScript functions updated this element
+correctly.
+=> I adjusted the layout to make the calculator more user-friendly and visually appealing.
+
+3. Reflection:
+=> Copilot was very effective in generating the core functionality of the calculator, including the arithmetic
+operations and the basic layout.
+=> While Copilot provided a good starting point for the styles and structure, I had to manually refine the design to
+ensure the calculator was visually appealing and user-friendly.
+=> Overall, Copilot saved time by generating repetitive code, but manual adjustments were necessary to meet the
+requirements of a polished web-based calculator.

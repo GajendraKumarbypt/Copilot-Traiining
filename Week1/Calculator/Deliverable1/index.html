@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <style>
+        /* ====== General Body Styling ====== */
+        body {
+            font-family: Arial, sans-serif;
+            /* Clean font */
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            /* Gradient background animation */
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        /* ====== Background Gradient Animation ====== */
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ====== Calculator Container ====== */
+        .calculator {
+            margin: 50px auto;
+            /* Center on screen */
+            padding: 20px;
+            border-radius: 15px;
+            background: #fff;
+            /* White background */
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            /* Shadow effect */
+            width: 380px;
+            transition: transform 0.3s ease;
+            /* Smooth hover animation */
+        }
+
+        .calculator:hover {
+            transform: scale(1.05);
+            /* Scale up slightly on hover */
+        }
+
+        /* ====== Heading Style ====== */
+        h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* ====== Input Field ====== */
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #ff6f61;
+            /* Highlight border when active */
+            outline: none;
+        }
+
+        /* ====== Button Grid Layout ====== */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* 4 columns */
+            gap: 10px;
+            justify-items: center;
+        }
+
+        /* ====== Button Styling ====== */
+        button {
+            width: 80px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            /* Gradient */
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #2575fc, #6a11cb);
+            /* Reverse gradient */
+            transform: translateY(-2px);
+            /* Lift on hover */
+        }
+
+        button:active {
+            transform: translateY(0);
+            /* Return on click */
+        }
+
+        /* ====== Result Display ====== */
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            min-height: 30px;
+            /* Space reserved for result */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Calculator Container -->
+    <div class="calculator">
+        <h1>Scientific Calculator</h1>
+
+        <!-- Expression Input Field (Read-only) -->
+        <input type="text" id="expression" placeholder="Enter expression or number" readonly>
+
+        <!-- Calculator Buttons Grid -->
+        <div class="buttons">
+            <!-- Number and Operator Buttons -->
+            <button onclick="appendDisplay('1')">1</button>
+            <button onclick="appendDisplay('2')">2</button>
+            <button onclick="appendDisplay('3')">3</button>
+            <button onclick="appendDisplay('+')">+</button>
+
+            <button onclick="appendDisplay('4')">4</button>
+            <button onclick="appendDisplay('5')">5</button>
+            <button onclick="appendDisplay('6')">6</button>
+            <button onclick="appendDisplay('-')">-</button>
+
+            <button onclick="appendDisplay('7')">7</button>
+            <button onclick="appendDisplay('8')">8</button>
+            <button onclick="appendDisplay('9')">9</button>
+            <button onclick="appendDisplay('*')">×</button>
+
+            <button onclick="appendDisplay('0')">0</button>
+            <button onclick="appendDisplay('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="appendDisplay('/')">÷</button>
+
+            <!-- Special Buttons -->
+            <button onclick="clearInput()">C</button>
+            <button onclick="backspace()">⌫</button>
+            <button onclick="appendDisplay('(')">(</button>
+            <button onclick="appendDisplay(')')">)</button>
+
+            <!-- Scientific Functions -->
+            <button onclick="appendDisplay('sin(')">sin</button>
+            <button onclick="appendDisplay('cos(')">cos</button>
+            <button onclick="appendDisplay('tan(')">tan</button>
+            <button onclick="appendDisplay('sqrt(')">√</button>
+
+            <button onclick="appendDisplay('log(')">log</button>
+            <button onclick="appendDisplay('**')">^</button>
+            <button onclick="factorial()">x!</button>
+            <button onclick="appendDisplay('PI')">π</button>
+        </div>
+
+        <!-- Result Display -->
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        // ====== DOM Elements ======
+        const expressionInput = document.getElementById("expression");
+        const resultDiv = document.getElementById("result");
+
+        // Internal expression string (for evaluation in JS)
+        let internalExp = '';
+
+        // Append value to input field and internal expression
+        function appendDisplay(value) {
+            // Display user-friendly version
+            if (["sin(", "cos(", "tan(", "sqrt(", "log("].includes(value)) {
+                expressionInput.value += value;
+            } else if (value === 'PI') {
+                expressionInput.value += 'π';
+            } else {
+                expressionInput.value += value;
+            }
+
+            // Convert to JavaScript-valid functions for evaluation
+            if (value === 'sin(') internalExp += 'Math.sin(';
+            else if (value === 'cos(') internalExp += 'Math.cos(';
+            else if (value === 'tan(') internalExp += 'Math.tan(';
+            else if (value === 'sqrt(') internalExp += 'Math.sqrt(';
+            else if (value === 'log(') internalExp += 'Math.log(';
+            else if (value === 'PI') internalExp += 'Math.PI';
+            else internalExp += value;
+        }
+
+        // Clear input and result
+        function clearInput() {
+            expressionInput.value = "";
+            internalExp = "";
+            resultDiv.innerText = "";
+        }
+
+        // Remove last character or function
+        function backspace() {
+            if (expressionInput.value.length === 0) return;
+
+            // Map display text to actual JS functions
+            const funcMap = {
+                "sin(": "Math.sin(",
+                "cos(": "Math.cos(",
+                "tan(": "Math.tan(",
+                "sqrt(": "Math.sqrt(",
+                "log(": "Math.log(",
+                "π": "Math.PI"
+            };
+
+            // Check if the last entered text is a function
+            for (let key in funcMap) {
+                if (expressionInput.value.endsWith(key)) {
+                    expressionInput.value = expressionInput.value.slice(0, -key.length);
+                    internalExp = internalExp.slice(0, -funcMap[key].length);
+                    return;
+                }
+            }
+
+            // Default: remove single character
+            expressionInput.value = expressionInput.value.slice(0, -1);
+            internalExp = internalExp.slice(0, -1);
+        }
+
+        // Factorial Function
+        function factorial() {
+            const num = parseInt(expressionInput.value);
+            if (isNaN(num) || num < 0) {
+                resultDiv.innerText = "Error: Invalid number"; // Handle invalid input
+                return;
+            }
+            let fact = 1;
+            for (let i = 2; i <= num; i++) fact *= i;
+            resultDiv.innerText = `Result: ${fact}`;
+        }
+
+        // Evaluate expression
+        function calculate() {
+            try {
+                if (!internalExp) return;
+                const func = new Function(`return (${internalExp})`); // Dynamic function
+                const result = func(); // Execute
+                resultDiv.innerText = `Result: ${result}`;
+            } catch (err) {
+                resultDiv.innerText = "Error: Invalid Expression"; // Catch errors
+            }
+        }
+    </script>
+
+</body>
+
+</html>
