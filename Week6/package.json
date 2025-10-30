@@ -1,0 +1,19 @@
+{
+  "name": "week6",
+  "version": "1.0.0",
+   "description": "Weather Dashboard Application",
+  "main": "weatherService.js",
+   "scripts": {
+    "test": "jest",
+    "start": "node src/weatherService.js"
+  },
+   "dependencies": {
+    "node-fetch": "^2.6.1"
+  },
+  "devDependencies": {
+    "jest": "^27.0.6"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
