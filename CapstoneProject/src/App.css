@@ -1,0 +1,6 @@
+/* Simple responsive layout for demo */
+.app-root { font-family: Arial, sans-serif; padding: 16px; }
+.widgets { display: flex; gap: 12px; flex-wrap: wrap; }
+.widget { min-width: 220px; border: 1px solid #ddd; padding: 12px; border-radius: 6px; background:#fff }
+.city { font-weight: 700; margin-bottom: 8px }
+.small { color: #555; font-size: 0.9rem }
